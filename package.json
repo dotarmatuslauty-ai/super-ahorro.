@@ -1,0 +1,12 @@
+{
+  "name": "super-ahorro-online",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Backend de consulta e ingesta de precios para SUPER AHORRO",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

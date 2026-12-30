@@ -1,0 +1,44 @@
+[
+  {
+    "store": "La Anónima",
+    "status": "public_catalog",
+    "label": "Catálogo público · sucursal Neuquén",
+    "note": "La tienda permite seleccionar sucursal Neuquén y consultar precios/stock. API de integración externa aún no confirmada.",
+    "url": "https://globappviews.laanonimaws.com/"
+  },
+  {
+    "store": "ChangoMás",
+    "status": "public_catalog",
+    "label": "Catálogo público",
+    "note": "Más Online publica productos y precios. Falta validar precio específico por sucursal Neuquén y un feed autorizado.",
+    "url": "https://www.masonline.com.ar/almacen"
+  },
+  {
+    "store": "Coto",
+    "status": "public_catalog",
+    "label": "Tienda digital pública",
+    "note": "Coto Digital muestra productos y ofertas. Falta validar acceso de integración y precio de sucursal Neuquén.",
+    "url": "https://www.coto.com.ar/cdigi"
+  },
+  {
+    "store": "Carrefour",
+    "status": "public_catalog",
+    "label": "Tienda digital pública",
+    "note": "Carrefour publica catálogo online; el stock depende de modalidad y sucursal. API/permiso externo pendiente.",
+    "url": "https://www.carrefour.com.ar/"
+  },
+  {
+    "store": "Vital",
+    "status": "offers_only",
+    "label": "Folletos públicos",
+    "note": "Hay ofertas específicas de Neuquén. Aún no se confirmó un catálogo completo de precios consultable por API.",
+    "url": "https://www.vital.com.ar/ofertas/neuquen/"
+  },
+  {
+    "store": "Yaguar",
+    "status": "offers_only",
+    "label": "Catálogo de ofertas",
+    "note": "Publica folleto de Neuquén; la compra online requiere acceso de comerciante y la sucursal informa venta presencial al consumidor final.",
+    "url": "https://yaguar.com.ar/neuquen/catalogos-y-ofertas/"
+  }
+]
