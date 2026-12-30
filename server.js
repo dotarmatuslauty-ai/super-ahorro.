@@ -6,7 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = __dirname;
-const WEB = path.join(ROOT, 'super_ahorro_v1');
+const WEB = ROOT;
 const DATA_FILE = path.join(ROOT, 'data', 'prices.json');
 const SOURCES = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources.json'), 'utf8'));
 const PORT = Number(process.env.PORT || 3000);
