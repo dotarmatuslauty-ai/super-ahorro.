@@ -1,0 +1,72 @@
+SUPER AHORRO 2.3 — modo online + backend de integración
+
+QUÉ INCLUYE
+- La PWA anterior se mantiene en super_ahorro_v1/.
+- Se agregó un bloque “Precios conectados” separado del catálogo de demostración.
+- Al buscar, la app consulta GET /api/search. Solo presenta como conectados los precios que existan en el feed del servidor.
+- Ajustes consulta GET /api/integrations para mostrar el estado de cada cadena.
+- Se incluye un servidor Node.js sin dependencias externas (Node 18+) y una API pública de solo lectura.
+- POST /api/ingest permite cargar feeds de precios con token secreto. No requiere registro para los compradores.
+
+IMPORTANTE: ESTO TODAVÍA NO SIGNIFICA QUE LOS SEIS SUPERMERCADOS ESTÉN SINCRONIZADOS.
+La investigación confirmó catálogos/folletos públicos, pero no confirmó APIs públicas autorizadas de las seis cadenas. No se inventan precios ni se simula una conexión. El servidor empieza sin precios (data/prices.json = []) y mostrará “sin precios cargados” hasta recibir un feed válido.
+Fuentes públicas revisadas:
+- La Anónima: https://globappviews.laanonimaws.com/
+- ChangoMás/Más Online: https://www.masonline.com.ar/almacen
+- Coto Digital: https://www.coto.com.ar/cdigi
+- Carrefour: https://www.carrefour.com.ar/
+- Vital Neuquén: https://www.vital.com.ar/ofertas/neuquen/
+- Yaguar Neuquén: https://yaguar.com.ar/neuquen/catalogos-y-ofertas/
+
+CÓMO PROBAR EN PC
+1. Instalar Node.js 18 o superior.
+2. Abrir una terminal en la carpeta que contiene server.js.
+3. Definir INGEST_TOKEN con un secreto largo y privado.
+4. Ejecutar: npm start
+5. Abrir http://localhost:3000
+6. Entrar a Ajustes y actualizar estado. El servidor debe figurar online; las cadenas sin feed figuran pendientes.
+
+DESPLIEGUE ONLINE
+- Publicar la carpeta completa en un hosting que ejecute Node.js 18+ (Render, Railway, Fly.io, VPS u otro).
+- Configurar la variable de entorno INGEST_TOKEN en el panel del hosting.
+- El hosting debe conservar la carpeta data/ o se debe sustituir por una base de datos persistente antes de producción.
+- La URL pública debe servir la app y las rutas /api/* desde el mismo dominio.
+- El acceso de compradores es anónimo. Solo el ingreso de precios requiere el token privado.
+
+FORMATO DE INGESTA DE PRECIOS
+POST /api/ingest
+Header: Authorization: Bearer TU_INGEST_TOKEN
+Header: Content-Type: application/json
+Body:
+{
+  "items": [
+    {
+      "store": "ChangoMás",
+      "product": "Aceite de girasol Cocinero 900 ml",
+      "unit": "900 ml",
+      "price": 4250,
+      "branch": "Sucursal Neuquén (confirmar)",
+      "locality": "Neuquén capital",
+      "checkedAt": "2026-12-30T15:00:00-03:00",
+      "validUntil": null,
+      "sourceUrl": "https://www.masonline.com.ar/almacen",
+      "sourceLabel": "Catálogo online",
+      "availability": "unknown",
+      "kind": "regular"
+    }
+  ]
+}
+El ejemplo es solo una plantilla de formato: NO es un precio real ni debe importarse como tal.
+
+PRÓXIMA ETAPA PARA CONECTAR PRECIOS REALES
+- Solicitar a cada cadena un feed/API o permiso de uso de catálogo.
+- Resolver sucursal/CP y condiciones de precio por zona.
+- Crear un adaptador por cadena, normalizar unidades, descuentos, vigencia y stock.
+- Automatizar actualización y guardar historial de cada cambio.
+- Para Vital y Yaguar, empezar con folletos públicos y extracción revisada; no asumir que folleto = precio de góndola universal.
+- No automatizar acceso con cuentas personales ni saltar controles técnicos.
+
+DATOS Y LIMITACIONES
+- Los precios manuales y el historial local de versiones previas permanecen en el navegador donde fueron guardados; no se migran automáticamente al servidor.
+- El backend usa JSON local para prototipo. Para producción multiusuario se recomienda PostgreSQL o equivalente persistente.
+- Sin feed autorizado no hay sincronización real; no se deben usar precios de demostración para decidir compras.
